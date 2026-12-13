@@ -117,6 +117,10 @@ class GameViewModel : ViewModel() {
         isPaused = !isPaused
     }
 
+    fun resume() {
+        isPaused = false
+    }
+
     fun onBackground(wallClockMs: Long) {
         backgroundAtMs = wallClockMs
     }
@@ -151,4 +155,5 @@ class GameViewModel : ViewModel() {
         offlineReward = null
         backgroundAtMs = null
     }
+
 }

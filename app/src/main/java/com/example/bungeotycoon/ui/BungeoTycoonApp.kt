@@ -36,7 +36,10 @@ fun BungeoTycoonApp(vm: GameViewModel = viewModel()) {
 
                 Screen.GAME -> GameScreen(
                     vm = vm,
-                    onExit = { screen = Screen.TITLE },
+                    onExit = {
+                        vm.resume()
+                        screen = Screen.TITLE
+                    },
                     onCleared = { screen = Screen.CLEAR },
                 )
 
