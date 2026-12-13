@@ -131,6 +131,7 @@ class GameViewModel : ViewModel() {
         backgroundAtMs = null
         if (isCleared) return
         val sec = ((wallClockMs - since) / 1000).coerceIn(0L, OFFLINE_CAP_SEC)
+        if (sec < 60) return   // 1분 미만은 보상 없음
         val reward = sec * breadPerSec * pricePerBread / 2
         if (reward > 0) {
             money += reward
