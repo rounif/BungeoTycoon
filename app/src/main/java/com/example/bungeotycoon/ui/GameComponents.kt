@@ -1,5 +1,7 @@
 package com.example.bungeotycoon.ui
 
+import android.util.Log
+import androidx.compose.runtime.SideEffect
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -54,6 +56,11 @@ import com.example.bungeotycoon.game.Upgrade
 import com.example.bungeotycoon.game.formatWon
 import kotlinx.coroutines.launch
 
+// [실험3] 각 컴포저블이 몇 번 다시 실행됐는지 센다
+private var statusBarCount = 0
+private var queueCount = 0
+private var cardCount = 0
+
 @Composable
 fun StatusBar(
     money: Long,
@@ -63,6 +70,7 @@ fun StatusBar(
     price: Long,
     onPause: () -> Unit,
 ) {
+    SideEffect { statusBarCount++; Log.d("Recompose", "StatusBar #$statusBarCount") }
     Row(
         Modifier
             .fillMaxWidth()
@@ -88,6 +96,7 @@ fun CustomerQueue(
     gameTimeMs: () -> Long,
     lost: Int,
 ) {
+    SideEffect { queueCount++; Log.d("Recompose", "CustomerQueue #$queueCount") }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Text("손님 대기열 ${customers.size}/$MAX_QUEUE · 놓친 손님 ${lost}명", fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(6.dp))
@@ -104,6 +113,7 @@ fun CustomerQueue(
 
 @Composable
 private fun CustomerCard(c: Customer, gameTimeMs: () -> Long) {
+    SideEffect { cardCount++; Log.d("Recompose", "CustomerCard #$cardCount") }
     Column(
         Modifier
             .width(48.dp)
