@@ -101,7 +101,7 @@ fun GameScreen(
             )
             CustomerQueue(
                 customers = vm.customers,
-                gameTimeMs = { vm.gameTimeMs },
+                gameTimeMs = vm.gameTimeMs,
                 lost = vm.lostCustomers,
             )
             BakeButton(perTap = vm.breadPerTap, onBake = vm::bake)

@@ -93,7 +93,7 @@ fun StatusBar(
 @Composable
 fun CustomerQueue(
     customers: List<Customer>,
-    gameTimeMs: () -> Long,
+    gameTimeMs: Long,
     lost: Int,
 ) {
     SideEffect { queueCount++; Log.d("Recompose", "CustomerQueue #$queueCount") }
@@ -112,7 +112,7 @@ fun CustomerQueue(
 }
 
 @Composable
-private fun CustomerCard(c: Customer, gameTimeMs: () -> Long) {
+private fun CustomerCard(c: Customer, gameTimeMs: Long) {
     SideEffect { cardCount++; Log.d("Recompose", "CustomerCard #$cardCount") }
     Column(
         Modifier
@@ -128,7 +128,7 @@ private fun CustomerCard(c: Customer, gameTimeMs: () -> Long) {
         // progress를 람다로 넘기면 매 프레임 바뀌는 시간을 그리기 단계에서만 읽는다
         LinearProgressIndicator(
             progress = {
-                (1f - (gameTimeMs() - c.arrivedAtMs).toFloat() / c.patienceMs).coerceIn(0f, 1f)
+                (1f - (gameTimeMs - c.arrivedAtMs).toFloat() / c.patienceMs).coerceIn(0f, 1f)
             },
             modifier = Modifier.fillMaxWidth().height(4.dp),
         )
