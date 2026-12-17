@@ -61,18 +61,14 @@ fun GameScreen(
         }
     }
 
-    // [코루틴 3] 프레임 루프: 게임 시간을 흘리고, 인내심 체크와 판매를 한다
+    // [코루틴 3] 프레임 루프 — [실험2] withFrameNanos 대신 delay(16)
     LaunchedEffect(running) {
         if (!running) return@LaunchedEffect
-        var lastNanos = -1L
         var frames = 0
         runLogged("프레임 루프") {
             while (true) {
-                withFrameNanos { now ->
-                    val dtMs = if (lastNanos < 0) 0L else (now - lastNanos) / 1_000_000
-                    lastNanos = now
-                    vm.onFrame(dtMs)
-                }
+                delay(16)
+                vm.onFrame(16)
                 frames++
                 if (frames % 120 == 0) {
                     Log.d(TAG, "[프레임 루프] frames=$frames gameTime=${vm.gameTimeMs}ms")
