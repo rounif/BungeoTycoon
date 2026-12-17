@@ -35,9 +35,8 @@ fun GameScreen(
 
     BackHandler { onExit() }
 
-    // [코루틴 1] 생산 루프: 1초마다 알바생이 붕어빵을 굽는다
-    LaunchedEffect(running) {
-        if (!running) return@LaunchedEffect
+    // [코루틴 1] 생산 루프 — [실험1] key를 Unit으로 바꿈
+    LaunchedEffect(Unit) {
         var tick = 0
         runLogged("생산 루프") {
             while (true) {
